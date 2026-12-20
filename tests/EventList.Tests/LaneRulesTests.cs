@@ -8,6 +8,9 @@ public class LaneRulesTests
 {
     private const string Rules = "window.__sleventlistLanes.rules";
 
+    /// <summary>The words the plugin sent; the script starts with the English ones.</summary>
+    private const string Words = "window.__sleventlistWords";
+
     /// <summary>
     /// Defines plan(story, other, crisis, isSiege): the game's two groups (story first) as lanes, each lane its ids in order,
     /// "now:1,2|timed:3|progress:|rest:".
@@ -48,14 +51,25 @@ public class LaneRulesTests
     [InlineData(3240, "2d 6h")]
     public void Time_left_reads_the_way_a_person_says_it(int minutes, string expected)
     {
-        Assert.Equal(expected, _script.Text($"{Rules}.formatLeft({minutes}, {Rules}.words.en)"));
+        Assert.Equal(expected, _script.Text($"{Rules}.formatLeft({minutes}, {Words})"));
     }
 
     [Fact]
     public void Time_left_in_Chinese_uses_Chinese_units()
     {
-        Assert.Equal("3小时20分", _script.Text($"{Rules}.formatLeft(200, {Rules}.words.zh)"));
-        Assert.Equal("2天6小时", _script.Text($"{Rules}.formatLeft(3240, {Rules}.words.zh)"));
+        _script.Words(true);
+
+        Assert.Equal("45分", _script.Text($"{Rules}.formatLeft(45, {Words})"));
+        Assert.Equal("3小时20分", _script.Text($"{Rules}.formatLeft(200, {Words})"));
+        Assert.Equal("2天6小时", _script.Text($"{Rules}.formatLeft(3240, {Words})"));
+    }
+
+    /// <summary>A page that has not had its words yet still draws; its times come out empty until they arrive.</summary>
+    [Fact]
+    public void Without_words_the_times_come_out_empty_and_nothing_breaks()
+    {
+        Assert.Equal("", _script.Text($"{Rules}.formatLeft(200, {{}})"));
+        Assert.Equal("", _script.Text($"{Rules}.formatEndsAt(150, 1130, 'DAY51', {{}})"));
     }
 
     /// <summary>The clock is 18:50 on day 51.</summary>
@@ -65,19 +79,19 @@ public class LaneRulesTests
     [InlineData(2000, "day 53 04:10")]
     public void A_countdown_says_when_it_runs_out_on_the_game_clock(int minutesLeft, string expected)
     {
-        Assert.Equal(expected, _script.Text($"{Rules}.formatEndsAt({minutesLeft}, 1130, 'DAY51', {Rules}.words.en)"));
+        Assert.Equal(expected, _script.Text($"{Rules}.formatEndsAt({minutesLeft}, 1130, 'DAY51', {Words})"));
     }
 
     [Fact]
     public void With_no_day_number_a_far_countdown_says_how_many_days_ahead()
     {
-        Assert.Equal("+2d 04:10", _script.Text($"{Rules}.formatEndsAt(2000, 1130, '', {Rules}.words.en)"));
+        Assert.Equal("+2d 04:10", _script.Text($"{Rules}.formatEndsAt(2000, 1130, '', {Words})"));
     }
 
     [Fact]
     public void With_no_clock_a_countdown_does_not_guess_when_it_runs_out()
     {
-        Assert.True(_script.Is($"{Rules}.formatEndsAt(150, null, 'DAY51', {Rules}.words.en) === null"));
+        Assert.True(_script.Is($"{Rules}.formatEndsAt(150, null, 'DAY51', {Words}) === null"));
     }
 
     [Fact]
@@ -142,15 +156,15 @@ public class LaneRulesTests
     {
         var rows = "[{isStory: true, left: null}, {isStory: false, left: null}, {isStory: true, left: null}]";
 
-        Assert.Equal("2 story", _script.Text($"{Rules}.laneHint('progress', {rows}, {Rules}.words.en)"));
-        Assert.Equal("", _script.Text($"{Rules}.laneHint('progress', [{{isStory: false, left: null}}], {Rules}.words.en)"));
-        Assert.Equal("", _script.Text($"{Rules}.laneHint('now', {rows}, {Rules}.words.en)"));
+        Assert.Equal("2 story", _script.Text($"{Rules}.laneHint('progress', {rows}, {Words})"));
+        Assert.Equal("", _script.Text($"{Rules}.laneHint('progress', [{{isStory: false, left: null}}], {Words})"));
+        Assert.Equal("", _script.Text($"{Rules}.laneHint('now', {rows}, {Words})"));
     }
 
     [Fact]
     public void Everything_else_in_a_siege_says_when_its_next_countdown_runs_out()
     {
-        Assert.Equal("next 8h 10m", _script.Text($"{Rules}.laneHint('rest', [{{isStory: true, left: 490}}, {{isStory: false, left: null}}], {Rules}.words.en)"));
+        Assert.Equal("next 8h 10m", _script.Text($"{Rules}.laneHint('rest', [{{isStory: true, left: 490}}, {{isStory: false, left: null}}], {Words})"));
     }
 
     [Fact]

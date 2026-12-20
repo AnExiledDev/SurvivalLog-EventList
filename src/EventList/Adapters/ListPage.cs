@@ -26,6 +26,7 @@ internal sealed class ListPage
     private readonly ReplySlot _stopReplies = new();
     private readonly PageStop _stop;
     private readonly CheckCall _check = new();
+    private readonly WordsDue _words = new(LaneTexts.Words.Script);
     private readonly RunningEvents _events;
     private ListSettings _settings;
     private Func<PhoneBadge> _readBadge;
@@ -71,11 +72,14 @@ internal sealed class ListPage
 
         if (turn.Send == PageSend.Nothing) return;
 
-        _settings = _settings.WithChinese(GameLanguage.IsChinese());
+        var isInstall = turn.Send == PageSend.Install;
 
+        if (isInstall) _words.Forget();
+
+        var words = _words.Take(GameLanguage.IsChinese());
         var badge = _readBadge();
         var facts = _settings.Layout == ListLayout.Lanes ? _events.Read() : LaneFacts.None;
-        var javaScript = turn.Send == PageSend.Install ? PageCalls.Install(Script(), _settings, badge, facts) : _check.For(_settings, badge, facts);
+        var javaScript = isInstall ? PageCalls.Install(Script(), _settings, badge, facts, words) : _check.For(_settings, badge, facts, words);
 
         if (Run(javaScript, now) is { } line) _log(line);
     }
@@ -92,10 +96,12 @@ internal sealed class ListPage
         if (isDue && !WebUi.TryRun(PageCalls.Stop(), _stopReplies, out _)) _stop.NotSent(now);
     }
 
-    /// <summary>Sends the call; returns a line for the log when it could not leave.</summary>
+    /// <summary>Sends the call; returns a line for the log when it could not leave. Words that did not leave go with the next call.</summary>
     private string? Run(string javaScript, double now)
     {
         if (WebUi.TryRun(javaScript, _replies, out var failure)) return null;
+
+        _words.Forget();
 
         return failure == null ? _watch.NotSent(now) : _watch.RunFailed(now, failure.Message);
     }

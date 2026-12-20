@@ -22,9 +22,7 @@ public class LanesPageTests
 
     private const string NoBadge = "{waiting: 0, timed: false}";
 
-    private static readonly string Lanes = PageCalls.Settings(ListSettings.From(0, true, true, true, ListLayout.Lanes, false));
-
-    private static readonly string LanesChinese = PageCalls.Settings(ListSettings.From(0, true, true, true, ListLayout.Lanes, true));
+    private static readonly string Lanes = PageCalls.Settings(ListSettings.From(0, true, true, true, ListLayout.Lanes));
 
     private static readonly string Groups = PageCalls.Settings(ListSettings.From(0, true, true, true));
 
@@ -273,7 +271,12 @@ public class LanesPageTests
     [Fact]
     public void In_Chinese_the_lanes_write_their_own_words_in_Chinese()
     {
-        var page = Hooked(Busy, LanesChinese);
+        var page = PageScript.On(Busy);
+
+        page.Run(Helpers);
+        page.Words(true);
+
+        Assert.Equal(PageAnswer.Ok, page.Apply(Lanes, NoBadge, "null", Facts));
 
         Assert.Equal("紧急", page.Text("lane('now').querySelector('.sl-ln-label').textContent"));
         Assert.Equal("2小时30分", page.Text("part(202, '.sl-ln-time')"));
@@ -286,10 +289,15 @@ public class LanesPageTests
     public void A_change_of_the_game_s_language_rewords_the_lanes()
     {
         var page = Hooked(Busy);
+        var syncs = page.Number("core.clickThrough.syncs");
 
-        page.Apply(LanesChinese, NoBadge, "null", Facts);
+        page.Words(true);
+        page.Apply(Lanes, NoBadge, "null", Facts);
 
         Assert.Equal("今天 21:20 到期", page.Text("part(202, '.sl-ln-ends')"));
+        Assert.Equal("进行中", page.Text("lane('progress').querySelector('.sl-ln-label').textContent"));
+        Assert.Equal("需要 2，已有 1", page.Text("part(202, '.sl-ln-need')"));
+        Assert.True(page.Number("core.clickThrough.syncs") > syncs);
     }
 
     [Fact]

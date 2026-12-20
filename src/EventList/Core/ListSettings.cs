@@ -30,14 +30,13 @@ public sealed record ListSettings
 
     public static readonly string[] LayoutNames = { GroupsName, LanesName };
 
-    private ListSettings(int maxHeight, bool isImportantOnTop, bool isCountdownOnTop, bool isCountdownSoonestFirst, ListLayout layout, bool isChinese)
+    private ListSettings(int maxHeight, bool isImportantOnTop, bool isCountdownOnTop, bool isCountdownSoonestFirst, ListLayout layout)
     {
         MaxHeight = maxHeight;
         IsImportantOnTop = isImportantOnTop;
         IsCountdownOnTop = isCountdownOnTop;
         IsCountdownSoonestFirst = isCountdownSoonestFirst;
         Layout = layout;
-        IsChinese = isChinese;
     }
 
     /// <summary>In the page's own CSS pixels, the unit the game's list is laid out in.</summary>
@@ -54,22 +53,15 @@ public sealed record ListSettings
     /// <summary>The three order settings above mean nothing in <see cref="ListLayout.Lanes"/>; the height still holds.</summary>
     public ListLayout Layout { get; }
 
-    /// <summary>Whether the game shows Chinese, for the words the lanes write themselves. Not a setting: read from the game.</summary>
-    public bool IsChinese { get; }
-
     public static ListSettings From(int requestedMaxHeight, bool isImportantOnTop, bool isCountdownOnTop, bool isCountdownSoonestFirst) =>
-        From(requestedMaxHeight, isImportantOnTop, isCountdownOnTop, isCountdownSoonestFirst, ListLayout.Groups, false);
+        From(requestedMaxHeight, isImportantOnTop, isCountdownOnTop, isCountdownSoonestFirst, ListLayout.Groups);
 
-    public static ListSettings From(int requestedMaxHeight, bool isImportantOnTop, bool isCountdownOnTop, bool isCountdownSoonestFirst, ListLayout layout, bool isChinese) =>
-        new(ClampMaxHeight(requestedMaxHeight), isImportantOnTop, isCountdownOnTop, isCountdownSoonestFirst, layout, isChinese);
+    public static ListSettings From(int requestedMaxHeight, bool isImportantOnTop, bool isCountdownOnTop, bool isCountdownSoonestFirst, ListLayout layout) =>
+        new(ClampMaxHeight(requestedMaxHeight), isImportantOnTop, isCountdownOnTop, isCountdownSoonestFirst, layout);
 
     /// <summary>The saved Layout text as a layout; anything but Lanes is Groups, so a typo leaves the list as it was.</summary>
     public static ListLayout LayoutOf(string? saved) =>
         string.Equals(saved?.Trim(), LanesName, StringComparison.OrdinalIgnoreCase) ? ListLayout.Lanes : ListLayout.Groups;
-
-    /// <summary>These settings with the game's language as it is now; the same object when it has not changed.</summary>
-    public ListSettings WithChinese(bool isChinese) =>
-        isChinese == IsChinese ? this : new(MaxHeight, IsImportantOnTop, IsCountdownOnTop, IsCountdownSoonestFirst, Layout, isChinese);
 
     /// <summary>0 or less asks for the default; anything else is held inside the range the page can show.</summary>
     public static int ClampMaxHeight(int requested) =>

@@ -4,7 +4,8 @@
 // be accepted.
 // Sent once per page load; the plugin then calls window.__sleventlist.apply(settings, badge, phoneDocument, facts)
 // every couple of seconds, and window.__sleventlist.stop(phoneDocument) once when the player turns the mod off. phoneDocument is the PhoneSMS page's, or null while the game has no phone screen up. facts
-// is what the plugin read about each running event for the lanes: { "<id>": { total, needs } }.
+// is what the plugin read about each running event for the lanes: { "<id>": { total, needs } }. The lanes' words are in
+// window.__sleventlistWords, which the plugin sets just before apply whenever the page needs them.
 // Touches only the DOM of this page and the phone page, one stylesheet in each, and the page-only eventHover flag.
 // The lanes send the game a row click, the same message a click on the game's row sends; nothing else reaches it.
 (function () {
@@ -134,7 +135,7 @@
     function applyList(next) {
         try {
             var wanted = readSettings(next);
-            var isChanged = wanted.maxHeight !== settings.maxHeight || wanted.importantOnTop !== settings.importantOnTop || wanted.countdownOnTop !== settings.countdownOnTop || wanted.soonestFirst !== settings.soonestFirst || wanted.layout !== settings.layout || wanted.zh !== settings.zh;
+            var isChanged = wanted.maxHeight !== settings.maxHeight || wanted.importantOnTop !== settings.importantOnTop || wanted.countdownOnTop !== settings.countdownOnTop || wanted.soonestFirst !== settings.soonestFirst || wanted.layout !== settings.layout;
             var previousHook = hook;
             settings = wanted;
 
@@ -168,8 +169,7 @@
             importantOnTop: !(next && next.importantOnTop === false),
             countdownOnTop: !(next && next.countdownOnTop === false),
             soonestFirst: !(next && next.soonestFirst === false),
-            layout: next && next.layout === 'lanes' ? 'lanes' : 'groups',
-            zh: !!(next && next.zh === true)
+            layout: next && next.layout === 'lanes' ? 'lanes' : 'groups'
         };
     }
 
@@ -657,7 +657,7 @@
             isSiege: !!hook.ss.eventCompactMode,
             clock: clockMinutes(hook.st),
             day: hook.st.dayNumber,
-            zh: settings.zh,
+            words: window.__sleventlistWords || {},
             facts: facts
         };
     }

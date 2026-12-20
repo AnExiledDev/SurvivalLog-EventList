@@ -66,22 +66,10 @@ public class ListSettingsTests
         Assert.Equal(new[] { ListLayout.Groups, ListLayout.Lanes }, ListSettings.LayoutNames.Select(ListSettings.LayoutOf));
     }
 
-    /// <summary>The language is read from the game every tick; while it stays the same, nothing new is built for the check call to compare.</summary>
-    [Fact]
-    public void The_game_s_language_changes_only_the_language()
-    {
-        var settings = ListSettings.From(200, true, false, true, ListLayout.Lanes, false);
-        var chinese = settings.WithChinese(true);
-
-        Assert.Same(settings, settings.WithChinese(false));
-        Assert.True(chinese.IsChinese);
-        Assert.Equal(ListSettings.From(200, true, false, true, ListLayout.Lanes, true), chinese);
-    }
-
     [Fact]
     public void The_log_says_when_the_lanes_are_on()
     {
-        Assert.Equal("lanes at most 200px tall", ListSettings.From(200, true, true, true, ListLayout.Lanes, false).Describe());
+        Assert.Equal("lanes at most 200px tall", ListSettings.From(200, true, true, true, ListLayout.Lanes).Describe());
     }
 
     [Fact]

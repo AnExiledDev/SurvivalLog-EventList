@@ -28,21 +28,6 @@
     var LANES = ['now', 'timed', 'progress', 'rest'];
     var FOLDABLE = { progress: true, rest: true };
 
-    var WORDS = {
-        en: {
-            now: 'Now', timed: 'Countdowns', progress: 'In progress', rest: 'Everything else',
-            story: '{0} story', next: 'next {0}', crisis: 'now', runsOut: 'runs out {0}', need: 'need {0}, have {1}',
-            today: 'today {0}', tomorrow: 'tomorrow {0}', day: 'day {0} {1}', later: '+{0}d {1}',
-            days: 'd', hours: 'h', minutes: 'm', gap: ' '
-        },
-        zh: {
-            now: '紧急', timed: '倒计时', progress: '进行中', rest: '其他',
-            story: '主线 {0}', next: '下一个 {0}', crisis: '现在', runsOut: '{0} 到期', need: '需要 {0}，已有 {1}',
-            today: '今天 {0}', tomorrow: '明天 {0}', day: '第{0}天 {1}', later: '+{0}天 {1}',
-            days: '天', hours: '小时', minutes: '分', gap: ''
-        }
-    };
-
     // The colours are the game's: gold story text, grey-blue event text, its row padding, shadow, hover and scrollbar.
     // The lane colours and the drain bar are ours. The panel sits in the game's .event-panel, after the scroll box this
     // layout hides.
@@ -102,17 +87,18 @@
         return match ? Number(match[1]) * 60 + Number(match[2]) : null;
     }
 
-    // Game minutes the way a person says them: 45m, 3h 20m, 3h, 2d 6h, 2d.
+    // Game minutes the way a person says them: 45m, 3h 20m, 3h, 2d 6h, 2d. Each shape is a whole line in the words, so a
+    // language can put the numbers and units in its own order.
     function formatLeft(minutes, words) {
-        if (minutes < 60) return minutes + words.minutes;
+        if (minutes < 60) return fill(words.minutes, minutes);
 
         var days = Math.floor(minutes / DAY_MINUTES);
         var hours = Math.floor((minutes % DAY_MINUTES) / 60);
         var rest = minutes % 60;
 
-        if (days) return hours ? days + words.days + words.gap + hours + words.hours : days + words.days;
+        if (days) return hours ? fill(words.daysHours, days, hours) : fill(words.days, days);
 
-        return rest ? hours + words.hours + words.gap + rest + words.minutes : hours + words.hours;
+        return rest ? fill(words.hoursMinutes, hours, rest) : fill(words.hours, hours);
     }
 
     // When a countdown runs out on the game clock: "today 21:20", "tomorrow 03:41", "day 52 06:00". clock is the
@@ -235,7 +221,7 @@
     function timeLabel(row, words) {
         if (row.left !== null) return formatLeft(row.left, words);
 
-        return row.isCrisis ? words.crisis : row.timeText;
+        return row.isCrisis ? words.crisis || '' : row.timeText;
     }
 
     // What the plugin knows about one event: its countdown's whole length in game seconds, and the items it asks
@@ -261,8 +247,9 @@
         return Math.max(0, Math.min(1, minutesLeft / totalMinutes)).toFixed(3);
     }
 
+    // A missing line comes out empty, so a page that has not had its words yet still draws.
     function fill(template, a, b) {
-        return template.replace('{0}', String(a)).replace('{1}', String(b));
+        return String(template == null ? '' : template).replace('{0}', String(a)).replace('{1}', String(b));
     }
 
     function pad(n) {
@@ -291,7 +278,7 @@
         root.addEventListener('wheel', onWheel, { passive: false });
 
         // host is the game's .event-panel, or null while the game has it off the page. view: { groups, crisis,
-        // lineIcons, isSiege, clock, day, zh, facts }. Returns { changed, isNewlyUrgent }: changed when anything that
+        // lineIcons, isSiege, clock, day, words, facts }, words being the lines the plugin sends by name. Returns { changed, isNewlyUrgent }: changed when anything that
         // takes clicks came, went or moved; isNewlyUrgent when an event joined Now since the last draw.
         function draw(host, view) {
             var result = { changed: false, isNewlyUrgent: false };
@@ -309,7 +296,7 @@
 
             wasSiege = !!view.isSiege;
 
-            var words = view.zh ? WORDS.zh : WORDS.en;
+            var words = view.words || {};
             var plan = planLanes(readRows(view.groups, view.crisis || {}, view.lineIcons), wasSiege);
             var seen = {};
             var urgentNow = {};
@@ -341,7 +328,7 @@
             var changed = setClass(lane.el, 'is-empty', laneRows.length === 0);
 
             changed = setClass(lane.el, 'is-folded', !!FOLDABLE[key] && folds[key]) || changed;
-            setText(lane.label, words[key]);
+            setText(lane.label, words[key] || '');
             setText(lane.count, String(laneRows.length));
             setText(lane.hint, laneHint(key, laneRows, words));
 
@@ -632,6 +619,6 @@
     window.__sleventlistLanes = {
         version: '0.1.0',
         createPanel: createPanel,
-        rules: { parseLeft: parseLeft, formatLeft: formatLeft, formatEndsAt: formatEndsAt, readRows: readRows, planLanes: planLanes, laneHint: laneHint, factOf: factOf, words: WORDS }
+        rules: { parseLeft: parseLeft, formatLeft: formatLeft, formatEndsAt: formatEndsAt, readRows: readRows, planLanes: planLanes, laneHint: laneHint, factOf: factOf }
     };
 })();

@@ -1,3 +1,4 @@
+using EventList.Core;
 using Jint;
 
 namespace EventList.Tests;
@@ -21,6 +22,8 @@ internal sealed class PageScript
 
         _engine.Execute(Resource("EventList.lanes.js"));
         _engine.Execute(Resource("EventList.eventlist.js"));
+
+        Words(false);
     }
 
     /// <summary>The script with no events list in the page, for the rules it exports.</summary>
@@ -42,6 +45,9 @@ internal sealed class PageScript
     /// <summary>The check call with the lanes' facts as well (a JavaScript expression).</summary>
     public string Apply(string settings, string badge, string phoneDocument, string facts) =>
         Text($"window.__sleventlist.apply({settings}, {badge}, {phoneDocument}, {facts})");
+
+    /// <summary>The lanes' words as the plugin sends them, inside the frame where <c>w</c> is the page's window. The script starts with the English ones.</summary>
+    public void Words(bool isChinese) => Run("var w = window;" + LaneTexts.Words.Script(isChinese));
 
     public void Run(string statements) => _engine.Execute(statements);
 

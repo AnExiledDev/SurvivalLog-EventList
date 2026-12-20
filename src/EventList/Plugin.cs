@@ -10,11 +10,11 @@ using ExiledToolkit.Kit;
 namespace EventList;
 
 [BepInPlugin(Guid, "Event List", Version)]
-[BepInDependency(ToolkitGuid, ">=0.20.0")]
+[BepInDependency(ToolkitGuid, ">=0.36.0")]
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.eventlist";
-    private const string Version = "0.5.3";
+    private const string Version = "0.5.4";
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
 
     public override void Load()
@@ -52,7 +52,7 @@ public sealed class Plugin : BasePlugin
         var phoneTexts = new PhoneTexts(log.Write);
 
         // The page reads the game's language on each tick, before it sends anything, so the settings start in English.
-        ListSettings ReadSettings() => ListSettings.From(maxHeight.Value, isImportantOnTop.Value, isCountdownOnTop.Value, isCountdownSoonestFirst.Value, ListSettings.LayoutOf(layout.Value), false);
+        ListSettings ReadSettings() => ListSettings.From(maxHeight.Value, isImportantOnTop.Value, isCountdownOnTop.Value, isCountdownSoonestFirst.Value, ListSettings.LayoutOf(layout.Value));
         Func<PhoneBadge> ReadBadgeSource() => BadgeSource(isPhoneBadgeOn.Value, phoneTexts);
 
         var page = new ListPage(isEnabled.Value, ReadSettings(), ReadBadgeSource(), log.Write);

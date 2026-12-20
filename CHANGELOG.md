@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.4
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.36.0 or newer.
+- Cleaned up how the mod keeps its text, so it can be translated. Nothing you see changes.
+
 ## 0.5.3
 
 - After loading another save, the list can no longer show events from the save before.
