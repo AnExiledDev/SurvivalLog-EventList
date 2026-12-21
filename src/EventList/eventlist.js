@@ -129,7 +129,7 @@
     }
 
     function withNote(answer, note) {
-        return note ? answer + '; ' + note : answer;
+        return note ? answer + '; ' + note : answer; // text-rules: an answer to the plugin, for the log
     }
 
     function applyList(next) {
@@ -197,7 +197,7 @@
             if (!showHudBadge(badge)) missing.push('no phone button on the HUD, so the event badge is not shown there');
             if (phoneDocument && !showAppBadge(phoneDocument, badge)) missing.push('no messages app on the phone screen, so the event badge is not shown there');
 
-            return missing.join('; ');
+            return missing.join('; '); // text-rules: English log message
         } catch (e) {
             return 'event badge failed: ' + describe(e);
         }
