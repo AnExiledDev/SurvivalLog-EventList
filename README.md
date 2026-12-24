@@ -21,7 +21,7 @@ In Survival Log the events list on the left of the screen grows down the screen 
 
 Event List only changes what is drawn on screen. It reads the texts in your phone to count the waiting event texts, but it never changes the game's data, adds nothing to your save and does not edit game files. The new order is only on screen. Behind it, the game keeps its list in the usual order. You can remove the mod at any time, and the list is back to normal on the next start.
 
-The mod tells which events are important from the game's data, so it works in any game language.
+The mod tells which events are important from the game's data, so it works in any game language. The mod's own text comes in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 
 ## How the list is ordered
 
@@ -61,7 +61,7 @@ The lane headers and times are in Chinese when the game is in Chinese. `Importan
 
 ## Requirements
 
-- Survival Log 1.2.24510. Built for this version. A game update can break it until the mod is updated.
+- Survival Log 1.2.24806. Built for this version. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.36.0 or newer. Event List does not load without it. It applies settings changed on the Mod Manager's Mods screen without restarting the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.

@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "language": "ja-JP",
+  "name": "日本語",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "EventList.LaneTexts.Now": {
+      "en": "Now",
+      "zh": "紧急",
+      "text": "今"
+    },
+    "EventList.LaneTexts.Countdowns": {
+      "en": "Countdowns",
+      "zh": "倒计时",
+      "text": "カウントダウン"
+    },
+    "EventList.LaneTexts.InProgress": {
+      "en": "In progress",
+      "zh": "进行中",
+      "text": "進行中"
+    },
+    "EventList.LaneTexts.EverythingElse": {
+      "en": "Everything else",
+      "zh": "其他",
+      "text": "それ以外"
+    },
+    "EventList.LaneTexts.Story": {
+      "en": "{0} story",
+      "zh": "主线 {0}",
+      "text": "ストーリー {0}"
+    },
+    "EventList.LaneTexts.Next": {
+      "en": "next {0}",
+      "zh": "下一个 {0}",
+      "text": "次 {0}"
+    },
+    "EventList.LaneTexts.Crisis": {
+      "en": "now",
+      "zh": "现在",
+      "text": "現在"
+    },
+    "EventList.LaneTexts.RunsOut": {
+      "en": "runs out {0}",
+      "zh": "{0} 到期",
+      "text": "{0}まで"
+    },
+    "EventList.LaneTexts.Need": {
+      "en": "need {0}, have {1}",
+      "zh": "需要 {0}，已有 {1}",
+      "text": "必要 {0}、所持 {1}"
+    },
+    "EventList.LaneTexts.Today": {
+      "en": "today {0}",
+      "zh": "今天 {0}",
+      "text": "今日 {0}"
+    },
+    "EventList.LaneTexts.Tomorrow": {
+      "en": "tomorrow {0}",
+      "zh": "明天 {0}",
+      "text": "明日 {0}"
+    },
+    "EventList.LaneTexts.OnDay": {
+      "en": "day {0} {1}",
+      "zh": "第{0}天 {1}",
+      "text": "{0}日目 {1}"
+    },
+    "EventList.LaneTexts.DaysLater": {
+      "en": "+{0}d {1}",
+      "zh": "+{0}天 {1}",
+      "text": "+{0}日 {1}"
+    },
+    "EventList.LaneTexts.Minutes": {
+      "en": "{0}m",
+      "zh": "{0}分",
+      "text": "{0}分"
+    },
+    "EventList.LaneTexts.Hours": {
+      "en": "{0}h",
+      "zh": "{0}小时",
+      "text": "{0}時間"
+    },
+    "EventList.LaneTexts.HoursMinutes": {
+      "en": "{0}h {1}m",
+      "zh": "{0}小时{1}分",
+      "text": "{0}時間{1}分"
+    },
+    "EventList.LaneTexts.Days": {
+      "en": "{0}d",
+      "zh": "{0}天",
+      "text": "{0}日"
+    },
+    "EventList.LaneTexts.DaysHours": {
+      "en": "{0}d {1}h",
+      "zh": "{0}天{1}小时",
+      "text": "{0}日{1}時間"
+    },
+    "EventList.about.Name": {
+      "en": "Event List",
+      "zh": "事件列表",
+      "text": "Event List"
+    },
+    "EventList.about.Description": {
+      "en": "Keeps the events list on the HUD at a fixed height and lets it scroll, with emergencies and the soonest countdowns on top. A second layout splits the list into lanes by how urgent each event is. A badge on the phone counts the event texts you haven't accepted yet.",
+      "zh": "把界面上的事件列表固定在一定高度并可滚动，危机和最快结束的倒计时排在顶部。另一种样式按紧急程度把列表分栏显示。手机上的角标统计还没接取的事件短信。",
+      "text": "HUDのイベントリストを一定の高さに保ち、スクロールできるようにします。危機と、もうすぐ終わるカウントダウンが一番上に来ます。もう1つのレイアウトでは、イベントの緊急度ごとにリストをレーンに分けます。スマホのバッジは、まだ受けていないイベントのメッセージの数を示します。"
+    },
+    "EventList.config.EventList.Enabled": {
+      "en": "Keep the events list on the left of the screen at a fixed height and let the rest scroll. When it's off, the mod does nothing at all: the list stays as the game draws it and the phone gets no event badge. Changes show right away.",
+      "zh": "把屏幕左侧的事件列表固定在一定高度，其余内容滚动查看。关闭后本模组什么都不做，列表保持游戏原样，手机上也没有事件角标。改动立即生效。",
+      "text": "画面左のイベントリストを一定の高さに保ち、残りはスクロールで見られるようにします。オフにすると、このMODは何もしません。リストはゲーム本来の表示のままで、スマホにイベントのバッジも付きません。すぐに反映されます。"
+    },
+    "EventList.config.EventList.MaxHeight": {
+      "en": "How tall the events list can get, in HUD pixels, before the rest scrolls. It works the same in both layouts. Pick a value from 60 to 600. 0 or less uses the default, 136, which fits both group headers and four rows.",
+      "zh": "事件列表最多能长到多高（界面像素），超出的部分滚动查看。两种样式都适用。范围 60 到 600，填 0 或更小则使用默认值 136，正好放下「主线」「事件」两个分组标题和四行。",
+      "text": "イベントリストがスクロールになるまでの最大の高さ(HUDのピクセル)です。どちらのレイアウトでも同じように働きます。60から600の値を選んでください。0以下にすると初期値の136になり、グループの見出し2つと4行がちょうど収まります。"
+    },
+    "EventList.config.EventList.Layout": {
+      "en": "How the events list looks. Groups is the game's list with its two groups, sorted by the settings below. Lanes splits the events into Now, Countdowns and In progress, with the most urgent on top. Now holds emergencies and countdowns with less than 6 hours left, and shows when each one runs out and the items it asks for. Countdowns holds the other countdowns, soonest first, each with a bar that shrinks as time runs out. In progress holds everything else and starts folded. Click its header to open it. During a rescue, a zombie siege or an emergency, only Now stays open and the rest folds into one line. Changes show right away. Default: Groups.",
+      "zh": "事件列表的样式。「分组」是游戏原本的两个分组列表，按下面的设置排序。「分栏」按紧急程度把事件分成「紧急」「倒计时」「进行中」三栏。「紧急」放危机和 6 小时内结束的倒计时，并写出每个事件的结束时间和需要的物品。「倒计时」放其余的倒计时，最快结束的排在最前，每行有一条随时间缩短的进度条。「进行中」放其余事件，默认折叠，点击标题即可展开。救援、丧尸攻门或危机期间，只有「紧急」保持展开，其余折叠成一行。改动立即生效。默认「分组」。",
+      "text": "イベントリストの見た目です。Groupsは2つのグループに分かれたゲーム本来のリストで、下の設定に従って並びます。Lanesはイベントを「今」「カウントダウン」「進行中」に分け、最も急ぐものを上に置きます。「今」には危機と残り6時間未満のカウントダウンが入り、それぞれの終わる時刻と必要なアイテムを表示します。「カウントダウン」にはその他のカウントダウンが早く終わる順に入り、それぞれに時間とともに縮むバーが付きます。「進行中」には残りすべてが入り、最初は折りたたまれています。見出しをクリックすると開きます。救助、ゾンビの襲撃、危機の間は「今」だけが開いたままになり、残りは1行に折りたたまれます。すぐに反映されます。初期値：Groups。"
+    },
+    "EventList.config.EventList.ImportantOnTop": {
+      "en": "Move important events to the top of the list: emergencies and the zombie wave first, then events with a running countdown. When it's off, the list keeps the game's order.",
+      "zh": "把重要事件移到列表顶部：危机和尸潮排在最前，其次是正在倒计时的事件。关闭后列表保持游戏原有顺序。",
+      "text": "重要なイベントをリストの一番上に移します。危機とゾンビウェーブが先で、次にカウントダウン中のイベントが来ます。オフにすると、リストはゲーム本来の順番のままです。"
+    },
+    "EventList.config.EventList.CountdownOnTop": {
+      "en": "Count events with a running countdown as important, so they move up just below emergencies. When it's off, only emergencies move up. Works only while ImportantOnTop is on.",
+      "zh": "把正在倒计时的事件也算作重要事件，排在危机下方。关闭后只有危机会移到顶部。仅在 ImportantOnTop 开启时生效。",
+      "text": "カウントダウン中のイベントも重要とみなし、危機のすぐ下に移します。オフにすると、危機だけが上に移ります。ImportantOnTopがオンのときだけ働きます。"
+    },
+    "EventList.config.EventList.CountdownSoonestFirst": {
+      "en": "Sort the countdowns at the top by time left, so the one about to run out comes first. When it's off, they keep the game's order. Works only while ImportantOnTop and CountdownOnTop are on.",
+      "zh": "顶部的倒计时事件按剩余时间排序，最快结束的排在最前。关闭后保持游戏原有顺序。仅在 ImportantOnTop 和 CountdownOnTop 都开启时生效。",
+      "text": "上に来たカウントダウンを残り時間の順に並べ、もうすぐ終わるものを先頭にします。オフにすると、ゲーム本来の順番のままです。ImportantOnTopとCountdownOnTopがオンのときだけ働きます。"
+    },
+    "EventList.config.EventList.PhoneEventBadge": {
+      "en": "Show a second badge on the phone button and on the messages app that counts the event texts you haven't accepted yet. It turns orange with an hourglass when one of them has a countdown. Works only while Enabled is on.",
+      "zh": "在手机按钮和手机里的「短信」上多显示一个角标，统计还没接取的事件短信。其中有带倒计时的事件时，角标变成橙色并显示沙漏。仅在 Enabled 开启时生效。",
+      "text": "スマホのボタンとメッセージアプリに2つ目のバッジを付け、まだ受けていないイベントのメッセージの数を表示します。その中にカウントダウン付きのものがあると、バッジがオレンジ色になり砂時計が付きます。Enabledがオンのときだけ働きます。"
+    }
+  }
+}
