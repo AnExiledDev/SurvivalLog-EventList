@@ -14,7 +14,7 @@ Tired of the events list running down your screen, or hiding events behind "...N
 [*][b]Countdowns next[/b]: events with a running countdown come right after, with the one about to run out first.[/*]
 [*][b]Back to the top[/b]: when an event becomes important the list scrolls up to show it, but never while your pointer is on the list.[/*]
 [*][b]Clicks work as before[/b]: clicks on the list and around it land where they did.[/*]
-[*][b]Lanes[/b]: set Layout to Lanes and the list is split into three lanes, the most urgent on top. Now holds emergencies and countdowns with less than 6 hours left, each showing when it runs out and which items it asks for. Countdowns holds the other countdowns, soonest first, each with a bar that shrinks as time runs out. In progress holds everything else and starts folded. During a rescue, a zombie siege or an emergency, only Now stays open. Lanes are off until you turn them on.[/*]
+[*][b]Lanes[/b]: set Layout to Lanes and the list is split into three lanes, the most urgent on top. Now holds emergencies and countdowns with less than 6 hours left, each showing when it runs out. Countdowns holds the other countdowns, soonest first, each with a bar that shrinks as time runs out. In progress holds everything else and starts folded. If an event asks for items, you see their pictures and how many you have. During a rescue, a zombie siege or an emergency, only Now stays open. Lanes are off until you turn them on.[/*]
 [*][b]Event badge on the phone[/b]: a second badge on the phone button, and on the messages app inside the phone, counts the event texts waiting for you to accept them. It turns orange with an hourglass when one of them has a countdown, and goes away once nothing is waiting. The game's red badge stays as it is.[/*]
 [/list]
 Event List only changes what is drawn on screen. It reads the texts in your phone to count the waiting event texts, and never changes the game's data, adds nothing to your save and does not edit game files. You can remove it at any time.
@@ -70,7 +70,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-EventList
 [*][b]倒计时其次[/b]：正在倒计时的事件紧随其后，最快结束的排在最前。[/*]
 [*][b]回到顶部[/b]：事件变得重要时，列表会向上滚动显示它，但鼠标停在列表上时不会。[/*]
 [*][b]点击照常[/b]：在列表上和周围的点击，效果和原来一样。[/*]
-[*][b]分栏[/b]：把 Layout 设为 Lanes，列表会按紧急程度分成「紧急」「倒计时」「进行中」三栏。「紧急」显示危机和 6 小时内结束的倒计时，每行写出结束时间和需要的物品。「倒计时」放其余的倒计时，按剩余时间排序，每行有一条随时间缩短的进度条。「进行中」放其余事件，默认折叠。救援、丧尸攻门或危机期间，只有「紧急」保持展开。分栏默认关闭，需要手动开启。[/*]
+[*][b]分栏[/b]：把 Layout 设为 Lanes，列表会按紧急程度分成「紧急」「倒计时」「进行中」三栏。「紧急」显示危机和 6 小时内结束的倒计时，每行写出结束时间。「倒计时」放其余的倒计时，按剩余时间排序，每行有一条随时间缩短的进度条。「进行中」放其余事件，默认折叠。事件需要物品时，会显示物品图片和已有数量。救援、丧尸攻门或危机期间，只有「紧急」保持展开。分栏默认关闭，需要手动开启。[/*]
 [*][b]手机上的事件角标[/b]：手机按钮和手机里的「短信」上会多一个角标，统计等你接取的事件短信。其中有带倒计时的事件时，角标变成橙色并显示沙漏；没有待接取的短信时，角标消失。游戏原有的红色角标保持不变。[/*]
 [/list]
 Event List 只改变屏幕上的显示。它读取手机里的短信来统计待接取的事件短信，从不改动游戏数据，不会往存档里写入任何内容，也不会修改游戏文件。你可以随时移除它。

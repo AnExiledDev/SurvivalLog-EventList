@@ -16,9 +16,7 @@
     var ROW_ID = 'data-sl-id';
     var FOLD = 'data-sl-fold';
     var SVG_NS = 'http://www.w3.org/2000/svg';
-    var DIAMOND = '\u25C6';
-    var CHEVRON = '\u25B8';
-    var DOT = ' \u00B7 ';
+    var CHEVRON = 'M9 5l7 7-7 7';
     var ICON_ROOT = '../../';
 
     // Countdowns under this many game minutes go to Now; under a day they read orange, past it blue.
@@ -28,54 +26,54 @@
     var LANES = ['now', 'timed', 'progress', 'rest'];
     var FOLDABLE = { progress: true, rest: true };
 
-    // The colours are the game's: gold story text, grey-blue event text, its row padding, shadow, hover and scrollbar.
-    // The lane colours and the drain bar are ours. The panel sits in the game's .event-panel, after the scroll box this
-    // layout hides.
+    // Flat colours only: the panel is always on screen, so a shadow, a filter or an endless animation would cost
+    // something every frame. The panel sits in the game's .event-panel, after the scroll box this layout hides.
     var CSS = [
         'html.sl-eventlist-lanes .event-panel > .event-scroll, html.sl-eventlist-lanes .event-panel > .event-tail { display: none !important; }',
-        '.sl-lanes { max-height: var(--sl-eventlist-max, 136px); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 6px; font-size: 11px; color: #B0BEC5; }',
-        '.sl-lanes::-webkit-scrollbar { width: 4px; }',
-        '.sl-lanes::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.28); border-radius: 2px; }',
-        '.sl-lanes::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.20); border-radius: 2px; }',
-        '.sl-lanes::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.32); }',
-        '.sl-ln { flex-shrink: 0; --sl-lane: #9aa7ad; }',
+        'html.sl-eventlist-lanes .event-panel { background: #17130fd9; border: 1px solid #ffffff1c; border-radius: 9px; padding: 7px 3px 7px 7px; }',
+        '.sl-lanes { max-height: var(--sl-eventlist-max, 136px); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-gutter: stable; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; line-height: 1.3; color: #ece6da; }',
+        '.sl-lanes::-webkit-scrollbar { width: 5px; }',
+        '.sl-lanes::-webkit-scrollbar-track { background: none; }',
+        '.sl-lanes::-webkit-scrollbar-thumb { background: #5a4d3e; border-radius: 3px; }',
+        '.sl-ln { flex-shrink: 0; --sl-lane: #a9a196; }',
         '.sl-ln.is-empty, .sl-ln.is-folded > .sl-ln-rows { display: none; }',
-        '.sl-ln-now { --sl-lane: #ff7a4d; }',
-        '.sl-ln-timed { --sl-lane: #ffb74d; }',
-        '.sl-ln-head { position: relative; display: flex; align-items: center; gap: 5px; margin: 0 30px 2px 0; padding-bottom: 2px; white-space: nowrap; font-size: 9.5px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: var(--sl-lane); text-shadow: 0.7px 0.7px 1.4px black; }',
-        '.sl-ln-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, var(--sl-lane) 0%, rgba(0, 0, 0, 0) 100%); opacity: 0.45; }',
+        '.sl-ln-now { --sl-lane: #ff8a78; }',
+        '.sl-ln-timed { --sl-lane: #ffb02e; }',
+        '.sl-ln-rows { display: flex; flex-direction: column; gap: 3px; }',
+        '.sl-ln-head { display: flex; align-items: center; gap: 6px; padding: 1px 3px 3px 5px; white-space: nowrap; font-weight: bold; color: var(--sl-lane); }',
+        '.sl-ln.is-folded > .sl-ln-head { padding-bottom: 1px; }',
         '.sl-ln-head[data-sl-fold] { cursor: pointer; }',
-        '.sl-ln-dot { flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--sl-lane); box-shadow: 0 0 5px var(--sl-lane); }',
-        '.sl-ln-n { font-family: Consolas, monospace; font-size: 10px; font-weight: normal; letter-spacing: 0; opacity: 0.8; }',
-        '.sl-ln-chev { display: inline-block; font-size: 9px; transform: rotate(90deg); transition: transform 0.15s; }',
+        '.sl-ln-n { min-width: 15px; padding: 0 4px; box-sizing: border-box; border-radius: 7px; background: #ffffff1c; color: #ece6da; font-size: 10px; line-height: 14px; text-align: center; }',
+        '.sl-ln-chev { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 3; transform: rotate(90deg); }',
         '.sl-ln.is-folded .sl-ln-chev { transform: none; }',
-        '.sl-ln-hint { margin-left: auto; font-size: 9.5px; font-weight: normal; letter-spacing: 0; text-transform: none; color: #8d9aa1; }',
-        '.sl-ln-row { position: relative; display: grid; grid-template-columns: 11px minmax(0, 1fr) auto; column-gap: 7px; align-items: center; padding: 2.5px 30px 2.5px 0; cursor: pointer; text-shadow: 0.7px 0.7px 1.4px black; }',
-        '.sl-ln-row.is-story { color: #FFC107; }',
-        '.sl-ln-row.has-sub { padding-bottom: 5px; }',
-        '@media (hover: hover) { .sl-ln-row:hover { background: linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 70%, rgba(255, 255, 255, 0) 100%); } }',
-        '.sl-ln-mark { width: 11px; height: 11px; fill: currentColor; filter: drop-shadow(0.7px 0.7px 1px black); }',
-        '.sl-ln-diamond { font-size: 8px; line-height: 11px; text-align: center; opacity: 0.85; }',
+        '.sl-ln-hint { margin-left: auto; font-size: 10.5px; font-weight: normal; color: #a9a196; }',
+        '.sl-ln-row { position: relative; display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; column-gap: 7px; align-items: center; padding: 3px 7px 3px 6px; border-radius: 6px; background: #211b16; cursor: pointer; }',
+        '.sl-ln-now .sl-ln-row { background: #3a211b; }',
+        '.sl-ln-row.is-story > .sl-ln-text { color: #ffc933; }',
+        '.sl-ln-row.has-drain { padding-bottom: 6px; }',
+        '@media (hover: hover) { .sl-ln-row:hover { background: #40372d; } .sl-ln-head[data-sl-fold]:hover .sl-ln-label { color: #ece6da; } }',
+        '.sl-ln-mark { width: 14px; height: 14px; fill: currentColor; }',
+        '.sl-ln-dot { width: 6px; height: 6px; margin: 0 4px; border-radius: 50%; background: var(--sl-lane); }',
         '.sl-ln-text { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
-        '.sl-ln-right { white-space: nowrap; font-family: Consolas, monospace; }',
-        '.sl-ln-count { font-size: 10px; color: #CFD8DC; opacity: 0.85; }',
-        '.sl-ln-count + .sl-ln-time { margin-left: 6px; }',
-        '.sl-ln-time { font-size: 10.5px; font-weight: bold; color: #CFD8DC; }',
-        '.sl-ln-time.now { color: #ff7a4d; }',
-        '.sl-ln-time.soon { color: #ffb74d; }',
-        '.sl-ln-time.later { color: #a9c3d6; }',
-        '.sl-ln-sub { grid-column: 2 / 4; font-size: 9.5px; color: #8d9aa1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
-        '.sl-ln-need.is-met { color: #9ccc65; }',
-        '.sl-ln-item { width: 13px; height: 13px; margin-right: 2px; vertical-align: -3px; filter: drop-shadow(0 0 1px black); }',
-        '.sl-ln-drain { position: absolute; left: 18px; right: 30px; bottom: 0; height: 1.5px; background: rgba(255, 255, 255, 0.08); }',
-        '.sl-ln-drain::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--sl-left, 1) * 100%); background: var(--sl-lane); }',
-        '.sl-ln-now > .sl-ln-rows > .sl-ln-row:first-child .sl-ln-time.now { animation: sl-ln-pulse 1.6s ease-in-out infinite; }',
-        'html.quality-low .sl-ln-time.now { animation: none; }',
-        '@keyframes sl-ln-pulse { 50% { opacity: 0.55; } }',
+        '.sl-ln-now .sl-ln-text { white-space: normal; }',
+        '.sl-ln-right { display: flex; align-items: center; gap: 7px; white-space: nowrap; font-variant-numeric: tabular-nums; }',
+        '.sl-ln-count { color: #d9cfc0; }',
+        '.sl-ln-time { font-weight: bold; }',
+        '.sl-ln-time:empty { display: none; }',
+        '.sl-ln-time.now { color: #ff8a78; }',
+        '.sl-ln-time.soon { color: #ffb02e; }',
+        '.sl-ln-time.later { color: #a9a196; }',
+        '.sl-ln-sub { grid-column: 2 / 4; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; margin-top: 2px; font-size: 10.5px; color: #a9a196; }',
+        '.sl-ln-ends { margin-right: 3px; }',
+        '.sl-ln-need { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px 1px 3px; border-radius: 5px; background: #0f0c0a; color: #ffb02e; font-weight: bold; font-variant-numeric: tabular-nums; }',
+        '.sl-ln-need.is-met { color: #74d162; }',
+        '.sl-ln-need.no-pic { padding-left: 6px; }',
+        '.sl-ln-item { width: 17px; height: 17px; object-fit: contain; }',
+        '.sl-ln-drain { position: absolute; left: 6px; right: 7px; bottom: 2px; height: 2px; border-radius: 1px; background: #ffffff1c; overflow: hidden; }',
+        '.sl-ln-drain::after { content: ""; position: absolute; inset: 0; transform: scaleX(var(--sl-left, 1)); transform-origin: left; background: var(--sl-lane); }',
         '.sl-ln-row.is-entering { animation: sl-ln-slide-in 0.35s ease-out both; }',
-        '@keyframes sl-ln-slide-in { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: translateX(0); } }',
-        '.sl-ln-row.is-fresh { z-index: 0; }',
-        '.sl-ln-row.is-fresh::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(255, 215, 0, 0.45) 0%, rgba(255, 215, 0, 0.20) 70%, rgba(255, 215, 0, 0) 100%); animation: sl-ln-fresh 1.5s ease-out; }',
+        '@keyframes sl-ln-slide-in { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }',
+        '.sl-ln-row.is-fresh::before { content: ""; position: absolute; inset: 0; border-radius: 6px; pointer-events: none; opacity: 0; background: #ffc93359; animation: sl-ln-fresh 1.5s ease-out; }',
         '@keyframes sl-ln-fresh { 0% { opacity: 1; } 60% { opacity: 0.4; } 100% { opacity: 0; } }'
     ].join('\n');
 
@@ -347,7 +345,7 @@
         function placeRow(container, index, row, hasSub, words, view) {
             var fact = factOf(view.facts, row.id);
             var endsAt = hasSub && row.left !== null ? formatEndsAt(row.left, view.clock, view.day, words) : null;
-            var needs = hasSub ? fact.needs : [];
+            var needs = fact.needs;
             var hasDrain = row.left !== null && fact.totalMinutes > 0;
             var key = rowKey(row, endsAt !== null, needs, hasDrain, words);
             var state = rowsById[row.id];
@@ -454,8 +452,6 @@
         var el = root.appendChild(make(doc, 'div', 'sl-ln sl-ln-' + key + ' is-empty'));
         var head = el.appendChild(make(doc, 'div', 'sl-ln-head'));
 
-        head.appendChild(make(doc, 'span', 'sl-ln-dot'));
-
         var lane = {
             el: el,
             head: head,
@@ -465,7 +461,7 @@
 
         if (FOLDABLE[key]) {
             head.setAttribute(FOLD, key);
-            head.appendChild(make(doc, 'span', 'sl-ln-chev')).textContent = CHEVRON;
+            head.appendChild(makeIcon(doc, 'sl-ln-chev', CHEVRON));
         }
 
         lane.hint = head.appendChild(make(doc, 'span', 'sl-ln-hint'));
@@ -501,56 +497,59 @@
         if (hasEndsAt || needs.length) {
             var sub = el.appendChild(make(doc, 'span', 'sl-ln-sub'));
 
-            setClass(el, 'has-sub', true);
-
             if (hasEndsAt) state.endsAt = sub.appendChild(make(doc, 'span', 'sl-ln-ends'));
 
-            addNeeds(doc, sub, needs, hasEndsAt, words);
+            addNeeds(doc, sub, needs, words);
         }
 
-        if (hasDrain) state.drain = el.appendChild(make(doc, 'i', 'sl-ln-drain'));
+        if (hasDrain) {
+            setClass(el, 'has-drain', true);
+            state.drain = el.appendChild(make(doc, 'i', 'sl-ln-drain'));
+        }
 
         return state;
     }
 
-    function addNeeds(doc, sub, needs, hasEndsAt, words) {
+    // Each item the event asks for: its picture and how many of them the player has, green once there are enough. An
+    // item with no picture says it in words.
+    function addNeeds(doc, sub, needs, words) {
         for (var i = 0; i < needs.length; i++) {
             var need = needs[i];
+            var chip = sub.appendChild(make(doc, 'span', 'sl-ln-need'));
 
-            if (i > 0 || hasEndsAt) sub.appendChild(make(doc, 'span', 'sl-ln-sep')).textContent = i > 0 ? ' ' : DOT;
+            setClass(chip, 'is-met', need.have >= need.need);
+            setClass(chip, 'no-pic', !need.icon);
 
             if (need.icon) {
-                var img = sub.appendChild(make(doc, 'img', 'sl-ln-item'));
+                var img = chip.appendChild(make(doc, 'img', 'sl-ln-item'));
 
                 img.setAttribute('src', ICON_ROOT + need.icon);
                 img.setAttribute('alt', '');
             }
 
-            var text = sub.appendChild(make(doc, 'span', 'sl-ln-need'));
-
-            text.textContent = fill(words.need, need.need, need.have);
-            setClass(text, 'is-met', need.have >= need.need);
+            chip.appendChild(make(doc, 'span', '')).textContent = need.icon ? need.have + '/' + need.need : fill(words.need, need.need, need.have);
         }
     }
 
-    // The game's mark: its story-line icon in the line's colour, or the diamond.
+    // The game's mark: its story-line icon in the line's colour, or a dot.
     function makeMark(doc, line) {
-        if (!line) {
-            var diamond = make(doc, 'span', 'sl-ln-mark sl-ln-diamond');
+        if (!line) return make(doc, 'span', 'sl-ln-dot');
 
-            diamond.textContent = DIAMOND;
+        var svg = makeIcon(doc, 'sl-ln-mark', line.path);
 
-            return diamond;
-        }
+        svg.style.setProperty('color', line.color);
+        svg.children[0].setAttribute('fill-rule', 'evenodd');
 
+        return svg;
+    }
+
+    function makeIcon(doc, className, d) {
         var svg = doc.createElementNS(SVG_NS, 'svg');
         var path = doc.createElementNS(SVG_NS, 'path');
 
-        svg.setAttribute('class', 'sl-ln-mark');
+        svg.setAttribute('class', className);
         svg.setAttribute('viewBox', '0 0 24 24');
-        svg.style.setProperty('color', line.color);
-        path.setAttribute('fill-rule', 'evenodd');
-        path.setAttribute('d', line.path);
+        path.setAttribute('d', d);
         svg.appendChild(path);
 
         return svg;
@@ -617,7 +616,7 @@
     }
 
     window.__sleventlistLanes = {
-        version: '0.1.0',
+        version: '0.2.0',
         createPanel: createPanel,
         rules: { parseLeft: parseLeft, formatLeft: formatLeft, formatEndsAt: formatEndsAt, readRows: readRows, planLanes: planLanes, laneHint: laneHint, factOf: factOf }
     };

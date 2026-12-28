@@ -56,7 +56,7 @@ public class LanesPageTests
         Assert.True(page.Is("row(202).querySelector('.sl-ln-time').classList.contains('now')"));
         Assert.Equal("1/2", page.Text("part(202, '.sl-ln-count')"));
         Assert.Equal("runs out today 21:20", page.Text("part(202, '.sl-ln-ends')"));
-        Assert.Equal("need 2, have 1", page.Text("part(202, '.sl-ln-need')"));
+        Assert.Equal("1/2", page.Text("row(202).querySelector('.sl-ln-need').children[1].textContent"));
         Assert.False(page.Is("row(202).querySelector('.sl-ln-need').classList.contains('is-met')"));
         Assert.Equal("../../Icon/Item/water.png", page.Text("row(202).querySelector('.sl-ln-item').getAttribute('src')"));
     }
@@ -70,9 +70,9 @@ public class LanesPageTests
         Assert.True(page.Is("row(201).querySelector('.sl-ln-sub') === null"));
     }
 
-    /// <summary>Only Now carries the second line; the other lanes stay one line a row.</summary>
+    /// <summary>Only Now says when an event runs out; a row that asks for nothing stays one line.</summary>
     [Fact]
-    public void Rows_outside_Now_have_no_second_line()
+    public void A_row_outside_Now_that_needs_nothing_has_no_second_line()
     {
         var page = Hooked(Busy);
 
@@ -80,6 +80,19 @@ public class LanesPageTests
         Assert.Equal("8h 10m", page.Text("part(203, '.sl-ln-time')"));
         Assert.True(page.Is("row(203).querySelector('.sl-ln-time').classList.contains('soon')"));
         Assert.True(page.Is("row(102).querySelector('.sl-ln-time').classList.contains('later')"));
+    }
+
+    [Fact]
+    public void A_row_outside_Now_shows_the_items_it_asks_for()
+    {
+        var page = Hooked(Busy);
+
+        page.Apply(Lanes, NoBadge, "null", "{203:{total:43200,needs:[['Icon/Item/water.png',2,2],['',3,1]]}}");
+
+        Assert.Equal("2/2", page.Text("row(203).querySelectorAll('.sl-ln-need')[0].children[1].textContent"));
+        Assert.True(page.Is("row(203).querySelectorAll('.sl-ln-need')[0].classList.contains('is-met')"));
+        Assert.Equal("need 3, have 1", page.Text("row(203).querySelectorAll('.sl-ln-need')[1].children[0].textContent"));
+        Assert.True(page.Is("row(203).querySelector('.sl-ln-ends') === null"));
     }
 
     [Fact]
@@ -97,10 +110,10 @@ public class LanesPageTests
     {
         var page = Hooked(Busy);
 
-        Assert.Equal("#ef5350", page.Text("row(101).querySelector('.sl-ln-mark').style.getPropertyValue('color')"));
-        Assert.Equal("M12 2l10 20H2z", page.Text("row(101).querySelector('.sl-ln-mark').children[0].getAttribute('d')"));
+        Assert.Equal("#ef5350", page.Text("row(101).children[0].style.getPropertyValue('color')"));
+        Assert.Equal("M12 2l10 20H2z", page.Text("row(101).children[0].children[0].getAttribute('d')"));
         Assert.True(page.Is("row(101).classList.contains('is-story')"));
-        Assert.True(page.Is("row(204).querySelector('.sl-ln-diamond') !== null"));
+        Assert.True(page.Is("row(204).querySelector('.sl-ln-dot') !== null"));
     }
 
     [Fact]
@@ -281,7 +294,7 @@ public class LanesPageTests
         Assert.Equal("紧急", page.Text("lane('now').querySelector('.sl-ln-label').textContent"));
         Assert.Equal("2小时30分", page.Text("part(202, '.sl-ln-time')"));
         Assert.Equal("今天 21:20 到期", page.Text("part(202, '.sl-ln-ends')"));
-        Assert.Equal("需要 2，已有 1", page.Text("part(202, '.sl-ln-need')"));
+        Assert.Equal("1/2", page.Text("row(202).querySelector('.sl-ln-need').children[1].textContent"));
         Assert.Equal("主线 1", page.Text("lane('progress').querySelector('.sl-ln-hint').textContent"));
     }
 
@@ -296,7 +309,7 @@ public class LanesPageTests
 
         Assert.Equal("今天 21:20 到期", page.Text("part(202, '.sl-ln-ends')"));
         Assert.Equal("进行中", page.Text("lane('progress').querySelector('.sl-ln-label').textContent"));
-        Assert.Equal("需要 2，已有 1", page.Text("part(202, '.sl-ln-need')"));
+        Assert.Equal("1/2", page.Text("row(202).querySelector('.sl-ln-need').children[1].textContent"));
         Assert.True(page.Number("core.clickThrough.syncs") > syncs);
     }
 

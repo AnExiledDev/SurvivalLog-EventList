@@ -41,15 +41,15 @@ The order is worked out again each time the game sends the list a new set of eve
 
 With `Layout` set to `Lanes` (the default is `Groups`), the list is drawn as three lanes. Each header shows how many events the lane holds.
 
-1. **Now**: emergencies, the zombie wave while it is spawning or charging, and countdowns with less than 6 hours left. Emergencies come first, in the game's order, then the countdowns, soonest first. Each event here gets a second line that says when it runs out on the game clock ("runs out today 21:20") and lists the items it asks for, with their icons and how many you have.
-2. **Countdowns**: every other countdown, soonest first. A bar under each row shrinks as its time runs out.
+1. **Now**: emergencies, the zombie wave while it is spawning or charging, and countdowns with less than 6 hours left. Emergencies come first, in the game's order, then the countdowns, soonest first. Each event here gets a second line that says when it runs out on the game clock ("runs out today 21:20") and lists the items it asks for. Each item has its picture and a count of what you have and what it needs, like 1/2, green once you have enough. Long texts wrap here.
+2. **Countdowns**: every other countdown, soonest first. A bar under each row shrinks as its time runs out. The items an event asks for show here and in In progress too.
 3. **In progress**: events with no countdown, story events included, and the tracker rows, in the game's order. It starts folded, and its header also says how many of them are story events. Click the header to open or fold it.
 
 During a rescue, a zombie siege or an emergency, the game shortens its list. Then only Now stays open, and everything else folds into one line called Everything else that says when its next countdown runs out. You can click that line to open it. When the rescue, siege or emergency is over, In progress is folded or open the way you left it.
 
 Clicking a row does what clicking it in the game's list does: an event opens its details, and a tracker row opens the phone. The list keeps its `MaxHeight` and scrolls the same way. When an event moves into Now, the list scrolls back to the top.
 
-The lane headers and times are in Chinese when the game is in Chinese. `ImportantOnTop`, `CountdownOnTop` and `CountdownSoonestFirst` only change the `Groups` layout.
+The lane headers and times follow your game's language. `ImportantOnTop`, `CountdownOnTop` and `CountdownSoonestFirst` only change the `Groups` layout.
 
 ## Known issues and limits
 
@@ -86,7 +86,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.eventlist.cfg`, created the
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for `===== Event List 0.5.5 started`. With the default settings the line after it reads `list at most 136px tall, emergencies then countdowns on top, countdowns soonest first, event badge on the phone`, and it is written again when a setting changes on the Mods screen. With `Layout` set to `Lanes` it reads `lanes at most 136px tall, event badge on the phone`. With `PhoneEventBadge` set to `false` it ends `no event badge` instead. With `Enabled` set to `false` the start line ends `off, EventList/Enabled is false; the list is left as the game draws it`. Turning it on or off while the game runs writes `turned on` or `turned off`.
+Check `BepInEx\LogOutput.log` for `===== Event List 0.6.0 started`. With the default settings the line after it reads `list at most 136px tall, emergencies then countdowns on top, countdowns soonest first, event badge on the phone`, and it is written again when a setting changes on the Mods screen. With `Layout` set to `Lanes` it reads `lanes at most 136px tall, event badge on the phone`. With `PhoneEventBadge` set to `false` it ends `no event badge` instead. With `Enabled` set to `false` the start line ends `off, EventList/Enabled is false; the list is left as the game draws it`. Turning it on or off while the game runs writes `turned on` or `turned off`.
 
 Once a game has loaded, look for `page script sent to CoreUI1 (install 1): the events list is held to its height`. If instead a line says `CoreUI1 is not the page this mod was written for`, a game update has changed the HUD and the list is left as the game draws it until the mod is updated. A line ending `so the event badge is not shown there` means the mod could not find the phone button or the messages app to put the badge on.
 
@@ -102,6 +102,7 @@ A Survival Log wiki with detailed documentation for all of my mods is coming soo
 
 ## Changelog
 
+- **0.6.0**: A new look for Lanes, with item pictures and counts in every lane.
 - **0.5.0**: A second layout, lanes, sorts the list into Now, Countdowns and In progress. Turn it on with `Layout`.
 - **0.4.0**: Settings can be changed on the Mod Manager's Mods screen without a restart, all but `Enabled`. Works with Exiled's Toolkit 0.4.0 or newer, which is optional.
 - **0.3.1**: Plainer setting descriptions in the config file, each now also in Simplified Chinese. No setting or default changed.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- The Lanes layout has a new look: a dark panel that's easier to read over a bright room, with bigger text.
+- Items an event asks for now show in every lane. Each one has its picture and a count like 1/2, green once you have enough.
+- Long texts in Now wrap instead of being cut off.
+
 ## 0.5.5
 
 - Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.
