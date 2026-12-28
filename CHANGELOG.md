@@ -5,6 +5,7 @@
 - The Lanes layout has a new look: a dark panel that's easier to read over a bright room, with bigger text.
 - Items an event asks for now show in every lane. Each one has its picture and a count like 1/2, green once you have enough.
 - Long texts in Now wrap instead of being cut off.
+- Made for Survival Log 1.3.25706.
 
 ## 0.5.5
 
