@@ -5,8 +5,8 @@ Required items: Exiled's Toolkit (3857695440) and Mod Manager (3857707463).
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/1-save-safe.png?v=2[/img]
-[img]https://sldb.core-directive.com/media/steam/languages-6.png?v=1[/img]
-[url=https://sldb.core-directive.com/mods/event-list/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 설치 가이드 / 日本語の導入ガイド / Как установить (на русском) / Guide d'installation en français[/url]
+[img]https://sldb.core-directive.com/media/steam/languages-7.png?v=1[/img]
+[url=https://sldb.core-directive.com/mods/event-list/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 설치 가이드 / 日本語の導入ガイド / Как установить (на русском) / Guide d'installation en français / Guía de instalación en español[/url]
 
 [h2]Before you subscribe[/h2]
 [list]
@@ -27,7 +27,7 @@ Tired of the events list running down your screen, or cutting it short and hidin
 [*][b]Lanes:[/b] Set Layout to Lanes and the list splits into Now, Countdowns and In progress, with end times, needed items and a bar for each countdown. Off by default.[/*]
 [*][b]Event badge on the phone:[/b] A second badge counts the event texts waiting for you to accept them. It turns orange when one has a countdown.[/*]
 [*][b]Clicks work as before:[/b] Clicks on the list and around it land where they did.[/*]
-[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
+[*][b]Seven languages:[/b] English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations and need Exiled's Toolkit 0.47.0 or later (0.53.1 for Spanish). The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 Event List only changes what's drawn on screen. It adds nothing to your save and doesn't edit game files. You can remove it any time.
@@ -62,7 +62,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\event-list.log.
 [*][b]分栏：[/b]把 Layout 设为 Lanes，列表会分成「紧急」「倒计时」「进行中」三栏，显示结束时间、需要的物品和倒计时进度条。默认关闭。[/*]
 [*][b]手机上的事件角标：[/b]多一个角标，统计等你接取的事件短信。其中有带倒计时的事件时，角标变成橙色。[/*]
 [*][b]点击照常：[/b]在列表上和周围的点击，效果和原来一样。[/*]
-[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
+[*][b]七种语言：[/b]英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本（西班牙文需要 0.53.1）。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
 [/list]
 
 Event List 只改变屏幕上的显示，不会往存档里写入任何内容，也不会修改游戏文件。你可以随时移除它。

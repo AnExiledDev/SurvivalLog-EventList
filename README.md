@@ -21,7 +21,7 @@ In Survival Log the events list on the left of the screen grows down the screen 
 
 Event List only changes what is drawn on screen. It reads the texts in your phone to count the waiting event texts, but it never changes the game's data, adds nothing to your save and does not edit game files. The new order is only on screen. Behind it, the game keeps its list in the usual order. You can remove the mod at any time, and the list is back to normal on the next start.
 
-The mod tells which events are important from the game's data, so it works in any game language. The mod's own text comes in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
+The mod tells which events are important from the game's data, so it works in any game language. The mod's own text comes in English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations and need Exiled's Toolkit 0.47.0 or later (0.53.1 for Spanish). The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 
 ## How the list is ordered
 
@@ -86,7 +86,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.eventlist.cfg`, created the
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for `===== Event List 0.6.0 started`. With the default settings the line after it reads `list at most 136px tall, emergencies then countdowns on top, countdowns soonest first, event badge on the phone`, and it is written again when a setting changes on the Mods screen. With `Layout` set to `Lanes` it reads `lanes at most 136px tall, event badge on the phone`. With `PhoneEventBadge` set to `false` it ends `no event badge` instead. With `Enabled` set to `false` the start line ends `off, EventList/Enabled is false; the list is left as the game draws it`. Turning it on or off while the game runs writes `turned on` or `turned off`.
+Check `BepInEx\LogOutput.log` for `===== Event List 0.6.1 started`. With the default settings the line after it reads `list at most 136px tall, emergencies then countdowns on top, countdowns soonest first, event badge on the phone`, and it is written again when a setting changes on the Mods screen. With `Layout` set to `Lanes` it reads `lanes at most 136px tall, event badge on the phone`. With `PhoneEventBadge` set to `false` it ends `no event badge` instead. With `Enabled` set to `false` the start line ends `off, EventList/Enabled is false; the list is left as the game draws it`. Turning it on or off while the game runs writes `turned on` or `turned off`.
 
 Once a game has loaded, look for `page script sent to CoreUI1 (install 1): the events list is held to its height`. If instead a line says `CoreUI1 is not the page this mod was written for`, a game update has changed the HUD and the list is left as the game draws it until the mod is updated. A line ending `so the event badge is not shown there` means the mod could not find the phone button or the messages app to put the badge on.
 
@@ -102,6 +102,7 @@ A Survival Log wiki with detailed documentation for all of my mods is coming soo
 
 ## Changelog
 
+- **0.6.1**: Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
 - **0.6.0**: A new look for Lanes, with item pictures and counts in every lane.
 - **0.5.0**: A second layout, lanes, sorts the list into Now, Countdowns and In progress. Turn it on with `Layout`.
 - **0.4.0**: Settings can be changed on the Mod Manager's Mods screen without a restart, all but `Enabled`. Works with Exiled's Toolkit 0.4.0 or newer, which is optional.

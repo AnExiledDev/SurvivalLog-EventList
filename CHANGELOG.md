@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+
+- Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
+
 ## 0.6.0
 
 - The Lanes layout has a new look: a dark panel that's easier to read over a bright room, with bigger text.

@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "language": "es-ES",
+  "name": "Español",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "EventList.LaneTexts.Now": {
+      "en": "Now",
+      "zh": "紧急",
+      "text": "Ahora"
+    },
+    "EventList.LaneTexts.Countdowns": {
+      "en": "Countdowns",
+      "zh": "倒计时",
+      "text": "Cuentas atrás"
+    },
+    "EventList.LaneTexts.InProgress": {
+      "en": "In progress",
+      "zh": "进行中",
+      "text": "En curso"
+    },
+    "EventList.LaneTexts.EverythingElse": {
+      "en": "Everything else",
+      "zh": "其他",
+      "text": "Todo lo demás"
+    },
+    "EventList.LaneTexts.Story": {
+      "en": "{0} story",
+      "zh": "主线 {0}",
+      "text": "{0} de historia"
+    },
+    "EventList.LaneTexts.Next": {
+      "en": "next {0}",
+      "zh": "下一个 {0}",
+      "text": "próx. {0}"
+    },
+    "EventList.LaneTexts.Crisis": {
+      "en": "now",
+      "zh": "现在",
+      "text": "ahora"
+    },
+    "EventList.LaneTexts.RunsOut": {
+      "en": "runs out {0}",
+      "zh": "{0} 到期",
+      "text": "vence {0}"
+    },
+    "EventList.LaneTexts.Need": {
+      "en": "need {0}, have {1}",
+      "zh": "需要 {0}，已有 {1}",
+      "text": "necesitas {0}, tienes {1}"
+    },
+    "EventList.LaneTexts.Today": {
+      "en": "today {0}",
+      "zh": "今天 {0}",
+      "text": "hoy {0}"
+    },
+    "EventList.LaneTexts.Tomorrow": {
+      "en": "tomorrow {0}",
+      "zh": "明天 {0}",
+      "text": "mañana {0}"
+    },
+    "EventList.LaneTexts.OnDay": {
+      "en": "day {0} {1}",
+      "zh": "第{0}天 {1}",
+      "text": "día {0} {1}"
+    },
+    "EventList.LaneTexts.DaysLater": {
+      "en": "+{0}d {1}",
+      "zh": "+{0}天 {1}",
+      "text": "+{0} d {1}"
+    },
+    "EventList.LaneTexts.Minutes": {
+      "en": "{0}m",
+      "zh": "{0}分",
+      "text": "{0} min"
+    },
+    "EventList.LaneTexts.Hours": {
+      "en": "{0}h",
+      "zh": "{0}小时",
+      "text": "{0} h"
+    },
+    "EventList.LaneTexts.HoursMinutes": {
+      "en": "{0}h {1}m",
+      "zh": "{0}小时{1}分",
+      "text": "{0} h {1} min"
+    },
+    "EventList.LaneTexts.Days": {
+      "en": "{0}d",
+      "zh": "{0}天",
+      "text": "{0} d"
+    },
+    "EventList.LaneTexts.DaysHours": {
+      "en": "{0}d {1}h",
+      "zh": "{0}天{1}小时",
+      "text": "{0} d {1} h"
+    },
+    "EventList.about.Name": {
+      "en": "Event List",
+      "zh": "事件列表",
+      "text": "Event List"
+    },
+    "EventList.about.Description": {
+      "en": "Keeps the events list on the HUD at a fixed height and lets it scroll, with emergencies and the soonest countdowns on top. A second layout splits the list into lanes by how urgent each event is. A badge on the phone counts the event texts you haven't accepted yet.",
+      "zh": "把界面上的事件列表固定在一定高度并可滚动，危机和最快结束的倒计时排在顶部。另一种样式按紧急程度把列表分栏显示。手机上的角标统计还没接取的事件短信。",
+      "text": "Mantiene la lista de eventos de la interfaz a una altura fija y permite desplazarla, con las emergencias y las cuentas atrás más próximas arriba. Un segundo diseño divide la lista en carriles según lo urgente que sea cada evento. Un indicador en el teléfono cuenta los mensajes de eventos que aún no has aceptado."
+    },
+    "EventList.config.EventList.Enabled": {
+      "en": "Keep the events list on the left of the screen at a fixed height and let the rest scroll. When it's off, the mod does nothing at all: the list stays as the game draws it and the phone gets no event badge. Changes show right away.",
+      "zh": "把屏幕左侧的事件列表固定在一定高度，其余内容滚动查看。关闭后本模组什么都不做，列表保持游戏原样，手机上也没有事件角标。改动立即生效。",
+      "text": "Mantiene la lista de eventos de la izquierda de la pantalla a una altura fija y permite desplazar el resto. Si está desactivado, el mod no hace nada: la lista se queda como la muestra el juego y el teléfono no recibe el indicador de eventos. Los cambios se ven al momento."
+    },
+    "EventList.config.EventList.MaxHeight": {
+      "en": "How tall the events list can get, in HUD pixels, before the rest scrolls. It works the same in both layouts. Pick a value from 60 to 600. 0 or less uses the default, 136, which fits both group headers and four rows.",
+      "zh": "事件列表最多能长到多高（界面像素），超出的部分滚动查看。两种样式都适用。范围 60 到 600，填 0 或更小则使用默认值 136，正好放下「主线」「事件」两个分组标题和四行。",
+      "text": "La altura máxima de la lista de eventos, en píxeles de la interfaz, antes de que el resto se desplace. Funciona igual en los dos diseños. Elige un valor de 60 a 600. Con 0 o menos se usa el valor predeterminado, 136, en el que caben los dos encabezados de grupo y cuatro filas."
+    },
+    "EventList.config.EventList.Layout": {
+      "en": "How the events list looks. Groups is the game's list with its two groups, sorted by the settings below. Lanes splits the events into Now, Countdowns and In progress, with the most urgent on top. Now holds emergencies and countdowns with less than 6 hours left, and shows when each one runs out and the items it asks for. Countdowns holds the other countdowns, soonest first, each with a bar that shrinks as time runs out. In progress holds everything else and starts folded. Click its header to open it. During a rescue, a zombie siege or an emergency, only Now stays open and the rest folds into one line. Changes show right away. Default: Groups.",
+      "zh": "事件列表的样式。「分组」是游戏原本的两个分组列表，按下面的设置排序。「分栏」按紧急程度把事件分成「紧急」「倒计时」「进行中」三栏。「紧急」放危机和 6 小时内结束的倒计时，并写出每个事件的结束时间和需要的物品。「倒计时」放其余的倒计时，最快结束的排在最前，每行有一条随时间缩短的进度条。「进行中」放其余事件，默认折叠，点击标题即可展开。救援、丧尸攻门或危机期间，只有「紧急」保持展开，其余折叠成一行。改动立即生效。默认「分组」。",
+      "text": "El aspecto de la lista de eventos. Groups es la lista del juego con sus dos grupos, ordenada según los ajustes de abajo. Lanes divide los eventos en «Ahora», «Cuentas atrás» y «En curso», con lo más urgente arriba. «Ahora» contiene las emergencias y las cuentas atrás a las que les quedan menos de 6 horas, y muestra cuándo vence cada una y los objetos que pide. «Cuentas atrás» contiene las demás cuentas atrás, primero las más próximas, cada una con una barra que se acorta a medida que se agota el tiempo. «En curso» contiene todo lo demás y empieza plegado. Haz clic en su encabezado para abrirlo. Durante un rescate, un asedio de zombis o una emergencia, solo «Ahora» se queda abierto y el resto se pliega en una línea. Los cambios se ven al momento. Predeterminado: Groups."
+    },
+    "EventList.config.EventList.ImportantOnTop": {
+      "en": "Move important events to the top of the list: emergencies and the zombie wave first, then events with a running countdown. When it's off, the list keeps the game's order.",
+      "zh": "把重要事件移到列表顶部：危机和尸潮排在最前，其次是正在倒计时的事件。关闭后列表保持游戏原有顺序。",
+      "text": "Mueve los eventos importantes al principio de la lista: primero las emergencias y la oleada de zombis, y luego los eventos con una cuenta atrás en marcha. Si está desactivado, la lista mantiene el orden del juego."
+    },
+    "EventList.config.EventList.CountdownOnTop": {
+      "en": "Count events with a running countdown as important, so they move up just below emergencies. When it's off, only emergencies move up. Works only while ImportantOnTop is on.",
+      "zh": "把正在倒计时的事件也算作重要事件，排在危机下方。关闭后只有危机会移到顶部。仅在 ImportantOnTop 开启时生效。",
+      "text": "Cuenta como importantes los eventos con una cuenta atrás en marcha, así que suben justo por debajo de las emergencias. Si está desactivado, solo suben las emergencias. Solo funciona mientras ImportantOnTop esté activado."
+    },
+    "EventList.config.EventList.CountdownSoonestFirst": {
+      "en": "Sort the countdowns at the top by time left, so the one about to run out comes first. When it's off, they keep the game's order. Works only while ImportantOnTop and CountdownOnTop are on.",
+      "zh": "顶部的倒计时事件按剩余时间排序，最快结束的排在最前。关闭后保持游戏原有顺序。仅在 ImportantOnTop 和 CountdownOnTop 都开启时生效。",
+      "text": "Ordena las cuentas atrás de arriba por el tiempo que les queda, así que la que está a punto de vencer va primero. Si está desactivado, mantienen el orden del juego. Solo funciona mientras ImportantOnTop y CountdownOnTop estén activados."
+    },
+    "EventList.config.EventList.PhoneEventBadge": {
+      "en": "Show a second badge on the phone button and on the messages app that counts the event texts you haven't accepted yet. It turns orange with an hourglass when one of them has a countdown. Works only while Enabled is on.",
+      "zh": "在手机按钮和手机里的「短信」上多显示一个角标，统计还没接取的事件短信。其中有带倒计时的事件时，角标变成橙色并显示沙漏。仅在 Enabled 开启时生效。",
+      "text": "Muestra un segundo indicador en el botón del teléfono y en la aplicación de mensajes que cuenta los mensajes de eventos que aún no has aceptado. Se vuelve naranja con un reloj de arena cuando uno de ellos tiene una cuenta atrás. Solo funciona mientras Enabled esté activado."
+    }
+  }
+}
